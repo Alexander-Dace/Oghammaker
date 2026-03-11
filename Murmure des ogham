@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le murmure de l'Ogham</title>
+<style>
+body{
+    margin:0;
+    font-family: "Georgia", serif;
+    background: radial-gradient(circle at top, #1e2a22, #0b0f0c);
+    color:#e6e6e6;
+    text-align:center;
+}
+
+header{
+    padding:40px 20px;
+}
+
+h1{
+    font-size:3em;
+    letter-spacing:2px;
+}
+
+.subtitle{
+    color:#a8c3a1;
+    font-style:italic;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    margin-top:40px;
+    padding:40px;
+    border:1px solid #3c4a3f;
+    border-radius:12px;
+    background:rgba(0,0,0,0.35);
+    box-shadow:0 0 20px rgba(120,160,120,0.15);
+}
+
+button{
+    margin-top:20px;
+    padding:14px 28px;
+    font-size:16px;
+    background:#314433;
+    border:none;
+    border-radius:8px;
+    color:#e8f0e8;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#3e5a42;
+}
+
+#oghamSymbol{
+    font-size:60px;
+    margin-top:20px;
+}
+
+#oghamName{
+    font-size:28px;
+    margin-top:10px;
+}
+
+#oghamMeaning{
+    margin-top:10px;
+    color:#c9d8c6;
+}
+
+footer{
+    margin-top:60px;
+    padding:20px;
+    font-size:14px;
+    color:#8a9a8b;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Le murmure de l'Ogham</h1>
+<p class="subtitle">Oracle druidique – écoute la sagesse des arbres anciens</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<p>Ferme les yeux un instant. Pose ta question au monde invisible, puis tire un ogham.</p>
+
+<button onclick="tirageOgham()">Tirer un Ogham</button>
+
+<div id="resultat">
+<div id="oghamSymbol"></div>
+<div id="oghamName"></div>
+<div id="oghamMeaning"></div>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+Le murmure de l'Ogham • Oracle inspiré de la tradition celtique
+</footer>
+
+<script>
+
+const oghams = [
+{
+name:"Beith",
+symbol:"ᚁ",
+meaning:"Bouleau — nouveau départ, purification, renaissance."
+},
+{
+name:"Luis",
+symbol:"ᚂ",
+meaning:"Sorbier — protection spirituelle et intuition."
+},
+{
+name:"Fearn",
+symbol:"ᚃ",
+meaning:"Aulne — transformation et passage entre les mondes."
+},
+{
+name:"Saille",
+symbol:"ᚄ",
+meaning:"Saule — sensibilité, rêve et intuition profonde."
+},
+{
+name:"Nion",
+symbol:"ᚅ",
+meaning:"Frêne — connexion entre ciel et terre, sagesse."
+},
+{
+name:"Duir",
+symbol:"ᚇ",
+meaning:"Chêne — force, stabilité et protection."
+},
+{
+name:"Tinne",
+symbol:"ᚈ",
+meaning:"Houx — volonté, combat intérieur et courage."
+},
+{
+name:"Coll",
+symbol:"ᚉ",
+meaning:"Noisetier — connaissance cachée et inspiration."
+},
+{
+name:"Quert",
+symbol:"ᚊ",
+meaning:"Pommier — choix, amour et voie du cœur."
+},
+{
+name:"Muin",
+symbol:"ᚋ",
+meaning:"Vigne — révélation, vérité et compréhension."
+}
+
+];
+
+function tirageOgham(){
+
+const random = Math.floor(Math.random() * oghams.length);
+
+const tirage = oghams[random];
+
+document.getElementById("oghamSymbol").textContent = tirage.symbol;
+document.getElementById("oghamName").textContent = tirage.name;
+document.getElementById("oghamMeaning").textContent = tirage.meaning;
+
+}
+
+</script>
+
+</body>
+</html>
